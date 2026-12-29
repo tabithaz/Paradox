@@ -5,3 +5,7 @@
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
 
 .tabs{flex-shrink:0}@media(max-width:430px){.history .panel-header{flex-wrap:wrap}.history .tabs{width:100%}.history .tabs button{flex:1}}
+
+.session-toolbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:0 0 16px}.session-toolbar button{font-size:12px;padding:7px 10px}.session-toolbar [role=status]{font-size:12px;color:var(--muted)}
+
+.node-name,.node-data strong{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.node-role,.node-data span{flex-shrink:0}.graph.many-nodes{height:390px}.session-toolbar label{color:var(--muted);font-size:12px}.session-toolbar select{max-width:100%;background:#0d1626;color:#e4edf9;border:1px solid #34455c;border-radius:7px;padding:7px;font-size:12px}@media(max-width:430px){.graph.many-nodes{height:350px}.graph.many-nodes .node{width:84px}}

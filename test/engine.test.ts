@@ -44,3 +44,12 @@ test("same-time faults execute first", () => {
   const t = simulate({...demo, actions:[{kind:"write",at:1,value:"X"},{kind:"crash",node:"alpha",at:1}]});
   assert.deepEqual(t.events.map(e=>e.kind),["crash","rejected"]);
 });
+
+test("named scenarios exercise distinct outcomes", async ()=>{
+  const {scenarios}=await import("../src/scenarios.ts");
+  const outage=simulate(scenarios.outage!.scenario);
+  assert.ok(outage.events.some(e=>e.kind==="rejected"));
+  assert.equal(summarize(outage.checkpoints.at(-1)!).converged,true);
+  const divergence=simulate(scenarios.divergence!.scenario);
+  assert.equal(summarize(divergence.checkpoints.at(-1)!).converged,false);
+});

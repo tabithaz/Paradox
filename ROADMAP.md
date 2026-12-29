@@ -8,10 +8,11 @@ Target: January 24, 2027.
 - [x] Model primary/replica asynchronous replication, node crashes/recovery, and link partitions/healing.
 - [x] Stable causal event IDs, checkpoints, and counterfactual forks that preserve the completed prefix.
 - [x] Interactive graph, scrubber, step/play, causal inspection, and side-by-side final-state branch comparison.
-- [ ] Scenario editor, named demos, and validated import/export of scenarios and replay branches.
+- [x] Named demos and validated import/export of scenarios and replay branches.
+- [ ] Scenario editor for custom node layouts and scheduled faults.
 - [ ] Additional network behavior (configurable delay, duplicated delivery, retry policy, and deterministic ordering).
 - [ ] User-visible invariants and failure explanations with regression tests.
-- [ ] Persistent scenario/replay storage, including schema version and corruption checks.
+- [x] Local session persistence, versioned replay documents, and invalid-input checks.
 - [ ] Automated tests, typechecking, production build, accessible interface, reproducible hosting and container.
 - [ ] End-to-end browser tests, stress/capacity tests, demo walkthrough and tagged v1.0 release.
 

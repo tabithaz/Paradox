@@ -29,3 +29,25 @@ test("event causality and responsive layout", async ({page}) => {
   await expect(ancestry).toHaveCount(3);
   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth)).toBe(true);
 });
+
+test("saved session survives a page reload and import rejects invalid files", async ({page}) => {
+  await page.goto("/");
+  await page.getByRole("button",{name:"Next checkpoint"}).click();
+  await page.getByRole("button",{name:"Create alternate timeline"}).click();
+  await page.getByRole("button",{name:"Save locally"}).click();
+  await expect(page.getByRole("status")).toHaveText("Session saved in this browser.");
+  await page.reload();
+  await page.getByRole("button",{name:"Restore local"}).click();
+  await expect(page.getByText("COUNTERFACTUAL",{exact:true})).toBeVisible();
+  await expect(page.getByRole("status")).toHaveText("Session restored.");
+  await page.getByLabel("Import session file").setInputFiles({name:"bad.json",mimeType:"application/json",buffer:Buffer.from('{"schema":900}')});
+  await expect(page.getByRole("status")).toHaveText("Unsupported session version");
+  await expect(page.getByText("COUNTERFACTUAL",{exact:true})).toBeVisible();
+});
+
+test("named fault scenarios show distinct final states", async ({page}) => {
+  await page.goto("/");
+  await page.getByLabel("Scenario",{exact:true}).selectOption("divergence");
+  await page.getByRole("slider",{name:"Replay checkpoint"}).press("End");
+  await expect(page.getByText("1 stale",{exact:true}).first()).toBeVisible();
+});
