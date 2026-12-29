@@ -11,7 +11,17 @@ The first milestone models asynchronous primary/replica replication, simulated n
 ```sh
 npm ci
 npm test
-npx tsc --noEmit
+npm run build
+npm run dev
+```
+
+Open the local address printed by Vite. Play the original timeline, select a checkpoint, and use the fault laboratory to create an alternative timeline. The original is preserved; the compare panel shows convergence at the end of each branch. The graph is a simulated network, not a connection to external hosts.
+
+Browser regression tests (after building):
+
+```sh
+npx playwright install chromium
+npm run test:e2e
 ```
 
 Requires Node 24+. See [ROADMAP.md](ROADMAP.md) for release criteria.

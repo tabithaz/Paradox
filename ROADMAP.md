@@ -7,7 +7,7 @@ Target: January 24, 2027.
 - [x] Deterministic discrete-event simulation with bounded scenario inputs.
 - [x] Model primary/replica asynchronous replication, node crashes/recovery, and link partitions/healing.
 - [x] Stable causal event IDs, checkpoints, and counterfactual forks that preserve the completed prefix.
-- [ ] Interactive graph, scrubber, step/play, causal inspection, and side-by-side branch comparison.
+- [x] Interactive graph, scrubber, step/play, causal inspection, and side-by-side final-state branch comparison.
 - [ ] Scenario editor, named demos, and validated import/export of scenarios and replay branches.
 - [ ] Additional network behavior (configurable delay, duplicated delivery, retry policy, and deterministic ordering).
 - [ ] User-visible invariants and failure explanations with regression tests.
